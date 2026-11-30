@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obsi GPS Tracking — Personal Vehicle Security &amp; Anti-Theft | ZAZ Digital Solutions</title>
+  <style>
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-soft: #F4F7FC;
+  --bg-card: #FFFFFF;
+  --bg-studio: #F2F4F8;
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --brand-blue: #1652A5;
+  --brand-blue-hover: #103E7E;
+  --brand-blue-light: #EBF2FC;
+  --accent-red: #DC2626;
+  --accent-red-hover: #B91C1C;
+  --accent-red-light: #FEF2F2;
+  --accent-sky: #0284C7;
+  --accent-green: #059669;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 28px -6px rgba(22, 82, 165, 0.10), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Top Navigation */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  gap: 16px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.zaz-logo-img {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+.team-banner .btn-red {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.brand-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border-strong);
+}
+
+.obsi-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  color: var(--brand-blue);
+}
+
+.brand-tag {
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--brand-blue-light);
+  color: var(--brand-blue);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.nav-links a:hover {
+  color: var(--brand-blue);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.segment-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+
+.segment-switch:hover {
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+  background: var(--brand-blue-light);
+}
+
+.lang-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-mono);
+}
+
+.lang-btn.active {
+  background: var(--brand-blue);
+  color: #FFFFFF;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--brand-blue);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(22, 82, 165, 0.22);
+}
+
+.btn-primary:hover {
+  background: var(--brand-blue-hover);
+  transform: translateY(-1px);
+}
+
+.btn-red {
+  background: var(--accent-red);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(170, 15, 15, 0.28);
+}
+
+.btn-red:hover {
+  background: var(--accent-red-hover);
+  transform: translateY(-1px);
+}
+
+.eyebrow-red {
+  background: var(--accent-red-light);
+  color: var(--accent-red);
+}
+
+.btn-outline {
+  background: #FFFFFF;
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.btn-outline:hover {
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+  background: var(--brand-blue-light);
+}
+
+.btn-sm {
+  padding: 9px 15px;
+  font-size: 0.83rem;
+}
+
+/* Section Layout */
+section {
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 84px 0;
+}
+
+section.alt-bg {
+  background-color: var(--bg-soft);
+}
+
+section.blue-bg {
+  background: linear-gradient(135deg, #1652A5 0%, #0E3A7A 100%);
+  color: #FFFFFF;
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+section.blue-bg .eyebrow {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+section.blue-bg h2 {
+  color: #FFFFFF;
+}
+
+section.blue-bg .section-sub {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+section.blue-bg .grid-3 {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+section.blue-bg .grid-cell {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+section.blue-bg .icon-box {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+section.blue-bg .cell-title {
+  color: #FFFFFF;
+}
+
+section.blue-bg .cell-desc {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--brand-blue);
+  background: var(--brand-blue-light);
+  padding: 5px 11px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 4.8vw, 3.65rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.09;
+  max-width: 820px;
+  color: var(--text-primary);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 44px;
+  flex-wrap: wrap;
+}
+
+.section-sub {
+  max-width: 450px;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+}
+
+/* Hero Section */
+.hero {
+  padding: 88px 0 84px;
+  background: linear-gradient(135deg, #1652A5 0%, #0E3A7A 100%);
+  color: #FFFFFF;
+}
+
+.hero .eyebrow {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+.hero h1 {
+  color: #FFFFFF;
+}
+
+.hero-sub {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 640px;
+}
+
+.hero .hero-metrics {
+  border: none;
+  box-shadow: 0 16px 36px rgba(10, 34, 74, 0.25);
+}
+
+.hero-cta-row {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.hero-metrics {
+  margin-top: 52px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.metric-cell {
+  padding: 22px 24px;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.metric-cell:last-child {
+  border-right: none;
+}
+
+.metric-val {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--brand-blue);
+}
+
+.metric-lbl {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* 3-Column Clean Grid */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: #FFFFFF;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.grid-cell {
+  padding: 34px 30px;
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  background: #FFFFFF;
+}
+
+.grid-3 .grid-cell:nth-child(3n) {
+  border-right: none;
+}
+
+.grid-3 .grid-cell:nth-last-child(-n+3) {
+  border-bottom: none;
+}
+
+.icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  color: var(--brand-blue);
+  background: var(--brand-blue-light);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.cell-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.cell-desc {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+/* Hardware Spotlight */
+.hardware-split {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: var(--shadow-md);
+}
+
+.hardware-copy {
+  padding: 44px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #FFFFFF;
+}
+
+.spec-list {
+  margin-top: 26px;
+  display: grid;
+  gap: 12px;
+}
+
+.spec-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.9rem;
+}
+
+.spec-item span:first-child {
+  color: var(--text-secondary);
+}
+
+.spec-item span:last-child {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+.hardware-studio {
+  background: var(--bg-studio);
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 1px solid var(--border-subtle);
+}
+
+.studio-badge-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.studio-pill {
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.studio-model {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brand-blue);
+}
+
+.hardware-photo-wrap {
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hardware-photo-wrap img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.studio-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-strong);
+  padding-top: 14px;
+}
+
+/* Pricing & PDF Export Bar */
+.pricing-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.qty-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.qty-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-right: 4px;
+}
+
+.qty-btn {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  padding: 8px 14px;
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.qty-btn.active,
+.qty-btn:hover {
+  border-color: var(--brand-blue);
+  background: var(--brand-blue);
+  color: #FFFFFF;
+}
+
+.qty-custom {
+  width: 84px;
+  padding: 8px 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.plan-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+}
+
+.plan-card.featured {
+  border: 2px solid var(--brand-blue);
+  box-shadow: var(--shadow-md);
+}
+
+.plan-badge {
+  position: absolute;
+  top: -12px;
+  right: 20px;
+  background: var(--accent-red);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 11px;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);
+}
+
+.plan-name {
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.plan-type {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.plan-price-block {
+  margin: 22px 0;
+  padding: 18px 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.plan-total {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.plan-unit-note {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.plan-renewal {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-green);
+}
+
+.plan-features {
+  list-style: none;
+  display: grid;
+  gap: 11px;
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.plan-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.check-icon {
+  color: var(--brand-blue);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.invoice-drawer-btn {
+  width: 100%;
+  background: var(--bg-soft);
+  border: 1px dashed var(--border-strong);
+  color: var(--text-secondary);
+  padding: 9px 12px;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: all 0.15s ease;
+}
+
+.invoice-drawer-btn:hover {
+  color: var(--brand-blue);
+  border-color: var(--brand-blue);
+  background: var(--brand-blue-light);
+}
+
+.invoice-breakdown {
+  display: none;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 14px;
+  font-size: 0.79rem;
+}
+
+.invoice-breakdown.open {
+  display: block;
+}
+
+.inv-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.inv-row:last-child {
+  border-bottom: none;
+  font-weight: 700;
+  color: var(--brand-blue);
+  padding-top: 8px;
+}
+
+.plan-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* PDF Quotation Modal */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  max-width: 540px;
+  width: 100%;
+  padding: 32px;
+  border-radius: 14px;
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.25);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.modal-close {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+input, select, textarea {
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px rgba(22, 82, 165, 0.12);
+}
+
+/* FAQ Accordion */
+.faq-list {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.faq-q {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  padding: 22px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  font-size: 1.03rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq-q:hover {
+  color: var(--brand-blue);
+}
+
+.faq-a {
+  display: none;
+  padding-bottom: 22px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  max-width: 780px;
+}
+
+.faq-item.open .faq-a {
+  display: block;
+}
+
+/* Booking & Footer CTA */
+.booking-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.summary-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 26px;
+}
+
+.team-banner {
+  text-align: center;
+  padding: 88px 24px;
+  background: var(--brand-blue);
+  color: #FFFFFF;
+}
+
+.team-banner .eyebrow {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+.team-banner h2 {
+  color: #FFFFFF;
+  max-width: 640px;
+  margin: 0 auto 16px;
+}
+
+.team-banner p {
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 540px;
+  margin: 0 auto 30px;
+}
+
+.btn-white {
+  background: #FFFFFF;
+  color: var(--brand-blue);
+  font-weight: 700;
+}
+
+.btn-white:hover {
+  background: #F1F5F9;
+  transform: translateY(-1px);
+}
+
+.btn-outline-light {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #FFFFFF;
+}
+
+footer {
+  padding: 36px 0;
+  background: #FFFFFF;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.83rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+@media (max-width: 960px) {
+  .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+  .metric-cell:nth-child(2) { border-right: none; }
+  .metric-cell:nth-child(1), .metric-cell:nth-child(2) { border-bottom: 1px solid var(--border-subtle); }
+  .grid-3, .pricing-grid, .hardware-split, .booking-wrap { grid-template-columns: 1fr; }
+  .grid-3 .grid-cell { border-right: none; }
+  .grid-3 .grid-cell:nth-last-child(-n+3) { border-bottom: 1px solid var(--border-subtle); }
+  .grid-3 .grid-cell:last-child { border-bottom: none; }
+  .hardware-studio { border-left: none; border-top: 1px solid var(--border-subtle); }
+  .nav-links { display: none; }
+}
+
+@media (max-width: 600px) {
+  .form-grid, .plan-actions { grid-template-columns: 1fr; }
+  .zaz-logo-img { height: 24px; }
+}
+</style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand-group">
+        <a href="index.html" aria-label="ZAZ Digital Solutions Sdn Bhd">
+          <img src="img/logo.png" alt="ZAZ Digital Solutions Sdn Bhd" class="zaz-logo-img" />
+        </a>
+        <span class="brand-divider"></span>
+        <a href="index.html" class="obsi-wordmark">
+          <span>OBSI</span>
+          <span class="brand-tag" data-en="Personal • B2C" data-bm="Individu • B2C">Personal • B2C</span>
+        </a>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#included" data-en="What You Get" data-bm="Apa Anda Dapat">What You Get</a>
+        <a href="#hardware" data-en="Teltonika FMC130" data-bm="Peranti FMC130">Teltonika FMC130</a>
+        <a href="#pricing" data-en="Pricing &amp; PDF" data-bm="Harga &amp; PDF">Pricing &amp; PDF</a>
+        <a href="#features" data-en="Protection" data-bm="Perlindungan">Protection</a>
+        <a href="#faq" data-en="FAQ" data-bm="Soalan Lazim">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="b2b.html" class="segment-switch" data-en="For Business / Fleet →" data-bm="Untuk Syarikat / Fleet →">For Business / Fleet →</a>
+        <div class="lang-toggle">
+          <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="bm" onclick="setLanguage('bm')">BM</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow" data-en="PERSONAL VEHICLE SECURITY • 4G LTE CAT 1" data-bm="KESELAMATAN KENDERAAN PERIBADI • 4G LTE CAT 1">PERSONAL VEHICLE SECURITY • 4G LTE CAT 1</span>
+      <h1 data-en="Complete protection for your car. One transparent price." data-bm="Perlindungan penuh untuk kereta anda. Satu harga telus.">Complete protection for your car. One transparent price.</h1>
+      <p class="hero-sub" data-en="Track your car live 24/7, receive instant geo-fence alerts, and cut the engine remotely from your phone if stolen — powered by European Teltonika FMC130 hardware." data-bm="Jejak kereta anda secara langsung 24/7, terima amaran keluar kawasan serta-merta, dan matikan enjin dari telefon jika dicuri — dikuasakan peranti Teltonika FMC130 buatan Eropah.">Track your car live 24/7, receive instant geo-fence alerts, and cut the engine remotely from your phone if stolen — powered by European Teltonika FMC130 hardware.</p>
+
+      <div class="hero-cta-row">
+        <a href="#pricing" class="btn btn-red" data-en="View Packages &amp; Export PDF" data-bm="Lihat Pakej &amp; Muat Turun PDF">View Packages &amp; Export PDF</a>
+        <a href="#booking" class="btn btn-outline-light" data-en="Book Installation" data-bm="Tempah Pemasangan">Book Installation</a>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric-cell">
+          <div class="metric-val">RM 760</div>
+          <div class="metric-lbl" data-en="Starting all-in first year" data-bm="Permulaan lengkap tahun pertama">Starting all-in first year</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val" data-en="2 Years" data-bm="2 Tahun">2 Years</div>
+          <div class="metric-lbl" data-en="1Global 500MB SIM included" data-bm="Termasuk SIM 1Global 500MB">1Global 500MB SIM included</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val">4G LTE</div>
+          <div class="metric-lbl" data-en="Teltonika FMC130 Cat 1" data-bm="Teltonika FMC130 Cat 1">Teltonika FMC130 Cat 1</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val" data-en="Remote Cut" data-bm="Matikan Enjin">Remote Cut</div>
+          <div class="metric-lbl" data-en="App-controlled immobilizer" data-bm="Kawal terus melalui aplikasi">App-controlled immobilizer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. What You Get -->
+  <section id="included" class="alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow" data-en="ALL-INCLUSIVE SETUP" data-bm="PAKEJ LENGKAP">ALL-INCLUSIVE SETUP</span>
+          <h2 data-en="What you get." data-bm="Apa yang anda dapat.">What you get.</h2>
+        </div>
+        <p class="section-sub" data-en="Everything required to secure your vehicle is included in your first-year package with zero hidden activation fees." data-bm="Semua keperluan untuk melindungi kenderaan anda sudah termasuk dalam pakej tahun pertama tanpa caj tersembunyi.">Everything required to secure your vehicle is included in your first-year package with zero hidden activation fees.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="grid-cell">
+          <div class="icon-box">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+          </div>
+          <div class="cell-title" data-en="Teltonika FMC130 4G Tracker" data-bm="Penjejak 4G Teltonika FMC130">Teltonika FMC130 4G Tracker</div>
+          <p class="cell-desc" data-en="Industrial-grade European 4G LTE Cat 1 GPS hardware with internal 170mAh backup battery in case main power is disconnected." data-bm="Perkakasan GPS 4G LTE Cat 1 gred industri buatan Eropah dengan bateri sandaran dalaman 170mAh jika wayar bateri kereta dipotong.">Industrial-grade European 4G LTE Cat 1 GPS hardware with internal 170mAh backup battery in case main power is disconnected.</p>
+        </div>
+
+        <div class="grid-cell">
+          <div class="icon-box">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <div class="cell-title" data-en="Hidden Hardwired Installation" data-bm="Pemasangan Tersembunyi Profesional">Hidden Hardwired Installation</div>
+          <p class="cell-desc" data-en="Concealed installation wired directly to enable remote engine immobilization, ignition sensing, and tamper resistance." data-bm="Pemasangan tersembunyi disambung terus untuk mengaktifkan fungsi matikan enjin (immobilizer) dan perlindungan anti-usik.">Concealed installation wired directly to enable remote engine immobilization, ignition sensing, and tamper resistance.</p>
+        </div>
+
+        <div class="grid-cell">
+          <div class="icon-box">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <div class="cell-title" data-en="Obsi App + 2-Year Global SIM" data-bm="Aplikasi Obsi + SIM Global 2 Tahun">Obsi App + 2-Year Global SIM</div>
+          <p class="cell-desc" data-en="Pre-activated 1Global SIM (2 years, 500MB data) paired with Obsi mobile and web apps for live tracking and route playback." data-bm="Kad SIM 1Global siap aktif (2 tahun, data 500MB) dipadankan dengan aplikasi mudah alih dan web Obsi untuk jejak langsung dan sejarah perjalanan.">Pre-activated 1Global SIM (2 years, 500MB data) paired with Obsi mobile and web apps for live tracking and route playback.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Hardware Spotlight -->
+  <section id="hardware">
+    <div class="container">
+      <div class="hardware-split">
+        <div class="hardware-copy">
+          <div>
+            <span class="eyebrow eyebrow-red" data-en="ANTI-THEFT ARCHITECTURE" data-bm="SENI BINA ANTI-KECURIAN">ANTI-THEFT ARCHITECTURE</span>
+            <h2 data-en="Installed inside the dashboard. Not an easy-to-pull OBD plug." data-bm="Dipasang di dalam papan pemuka. Bukan palam OBD yang mudah dicabut.">Installed inside the dashboard. Not an easy-to-pull OBD plug.</h2>
+            <p class="cell-desc" style="margin-top:16px;" data-en="Plug-in trackers are the first thing thieves unplug. The Teltonika FMC130 is concealed inside your vehicle wiring harness with an internal Li-Ion backup battery that keeps transmitting even if the car battery is cut." data-bm="Penjejak jenis palam OBD mudah dicabut pencuri dalam beberapa saat. Teltonika FMC130 dipasang tersembunyi dalam pendawaian kenderaan dengan bateri sandaran dalaman yang terus menghantar lokasi walaupun bateri kereta diputuskan.">Plug-in trackers are the first thing thieves unplug. The Teltonika FMC130 is concealed inside your vehicle wiring harness with an internal Li-Ion backup battery that keeps transmitting even if the car battery is cut.</p>
+          </div>
+
+          <div class="spec-list">
+            <div class="spec-item"><span data-en="Network Connectivity" data-bm="Rangkaian">Network Connectivity</span><span>4G LTE Cat 1 / GNSS</span></div>
+            <div class="spec-item"><span data-en="Operating Voltage" data-bm="Voltan Operasi">Operating Voltage</span><span>10 – 30 V DC (Cars, SUVs, MPVs)</span></div>
+            <div class="spec-item"><span data-en="Internal Backup Battery" data-bm="Bateri Sandaran Dalaman">Internal Backup Battery</span><span>3.7 V, 170 mAh Li-Ion</span></div>
+            <div class="spec-item"><span data-en="Engine Cut Relay Support" data-bm="Sokongan Matikan Enjin">Engine Cut Relay Support</span><span>DOUT1 Immobilizer Enabled</span></div>
+          </div>
+        </div>
+
+        <div class="hardware-studio">
+          <div class="studio-badge-row">
+            <span class="studio-pill">Bestseller • Made in Lithuania</span>
+            <span class="studio-model">TELTONIKA FMC130</span>
+          </div>
+          <div class="hardware-photo-wrap">
+            <img src="img/fmc130.png" alt="Teltonika FMC130 4G LTE Cat 1 GPS Tracker" />
+          </div>
+          <div class="studio-caption">
+            <span>4G LTE Cat 1 • CAN &amp; Fuel Ready</span>
+            <span>Supplied &amp; Configured by Obsi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Pricing & Export PDF -->
+  <section id="pricing" class="alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow" data-en="TRANSPARENT PERSONAL PRICING" data-bm="HARGA TELUS UNTUK INDIVIDU">TRANSPARENT PERSONAL PRICING</span>
+          <h2 data-en="Choose rent or outright ownership." data-bm="Pilih pakej sewa atau hak milik kekal.">Choose rent or outright ownership.</h2>
+        </div>
+        <p class="section-sub" data-en="Select how many family vehicles you want to protect and export an official PDF quotation immediately." data-bm="Pilih bilangan kenderaan keluarga yang ingin dilindungi dan muat turun sebut harga PDF rasmi serta-merta.">Select how many family vehicles you want to protect and export an official PDF quotation immediately.</p>
+      </div>
+
+      <div class="pricing-controls">
+        <div class="qty-group">
+          <span class="qty-label" data-en="Vehicles:" data-bm="Bilangan Kenderaan:">Vehicles:</span>
+          <button type="button" class="qty-btn active" data-qty="1" onclick="updatePricing(1)">1 Car</button>
+          <button type="button" class="qty-btn" data-qty="2" onclick="updatePricing(2)">2 Cars</button>
+          <button type="button" class="qty-btn" data-qty="3" onclick="updatePricing(3)">3 Cars</button>
+          <input type="number" id="customQtyInput" class="qty-custom" min="1" max="50" value="1" oninput="updatePricing(this.value)" aria-label="Custom vehicle count" />
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openPdfModal('pro')" data-en="Export Quotation PDF ↓" data-bm="Muat Turun Sebut Harga PDF ↓">Export Quotation PDF ↓</button>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Obsi Rent -->
+        <div class="plan-card">
+          <div>
+            <div class="plan-name">Obsi Rent</div>
+            <div class="plan-type" data-en="Low upfront device rental plan" data-bm="Pelan sewaan peranti permulaan rendah">Low upfront device rental plan</div>
+
+            <div class="plan-price-block">
+              <div class="plan-total" id="price-rent">RM 760.00</div>
+              <div class="plan-unit-note" id="unit-rent">RM 760.00 / vehicle × 1 vehicle</div>
+              <div class="plan-renewal" id="renewal-rent">Subsequent years: RM 360.00 / year (RM 360.00/unit)</div>
+            </div>
+
+            <ul class="plan-features">
+              <li><span class="check-icon">✓</span><span data-en="Teltonika FMC130 4G LTE tracker rental" data-bm="Sewaan penjejak 4G LTE Teltonika FMC130">Teltonika FMC130 4G LTE tracker rental</span></li>
+              <li><span class="check-icon">✓</span><span data-en="Full hidden installation + engine immobilizer" data-bm="Pemasangan tersembunyi + matikan enjin">Full hidden installation + engine immobilizer</span></li>
+              <li><span class="check-icon">✓</span><span data-en="1Global SIM included for 2 years (500MB)" data-bm="Termasuk SIM 1Global 2 tahun (500MB)">1Global SIM included for 2 years (500MB)</span></li>
+              <li><span class="check-icon">✓</span><span data-en="Obsi Server &amp; mobile app live monitoring" data-bm="Pemantauan langsung pelayan &amp; aplikasi Obsi">Obsi Server &amp; mobile app live monitoring</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <button type="button" class="invoice-drawer-btn" onclick="toggleInvoice('rent')" data-en="View Itemized Invoice Breakdown ▾" data-bm="Lihat Pecahan Invois Terperinci ▾">View Itemized Invoice Breakdown ▾</button>
+            <div class="invoice-breakdown" id="inv-rent">
+              <div class="inv-row"><span>1. Tracker Rental (Yr 1)</span><span>RM 120.00</span></div>
+              <div class="inv-row"><span>2. Installation + Immobilizer</span><span>RM 250.00</span></div>
+              <div class="inv-row"><span>3. 1Global SIM (2 Yrs, 500MB)</span><span>RM 150.00</span></div>
+              <div class="inv-row"><span>4. Obsi Platform (Yr 1)</span><span>RM 240.00</span></div>
+              <div class="inv-row"><span>Year 1 Total / Unit</span><span>RM 760.00</span></div>
+            </div>
+            <div class="plan-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openPdfModal('rent')" data-en="Export PDF" data-bm="Eksport PDF">Export PDF</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="selectPackageForBooking('rent')" data-en="Select Plan" data-bm="Pilih Pelan">Select Plan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Obsi Pro (Featured) -->
+        <div class="plan-card featured">
+          <span class="plan-badge" data-en="Most Popular" data-bm="Paling Popular">Most Popular</span>
+          <div>
+            <div class="plan-name">Obsi Pro</div>
+            <div class="plan-type" data-en="Outright hardware ownership + 70% Yr-1 discount" data-bm="Hak milik kekal peranti + diskaun 70% Tahun 1">Outright hardware ownership + 70% Yr-1 discount</div>
+
+            <div class="plan-price-block">
+              <div class="plan-total" id="price-pro">RM 1,142.00</div>
+              <div class="plan-unit-note" id="unit-pro">RM 1,142.00 / vehicle × 1 vehicle</div>
+              <div class="plan-renewal" id="renewal-pro">Subsequent years: RM 360.00 / year (RM 360.00/unit)</div>
+            </div>
+
+            <ul class="plan-features">
+              <li><span class="check-icon">✓</span><span data-en="Own the Teltonika FMC130 4G tracker outright" data-bm="Miliki peranti Teltonika FMC130 4G sepenuhnya">Own the Teltonika FMC130 4G tracker outright</span></li>
+              <li><span class="check-icon">✓</span><span data-en="Installation + immobilizer, speed &amp; geo-fencing" data-bm="Pemasangan + immobilizer, had laju &amp; geo-fencing">Installation + immobilizer, speed &amp; geo-fencing</span></li>
+              <li><span class="check-icon">✓</span><span data-en="1Global SIM included for 2 years (500MB)" data-bm="Termasuk SIM 1Global 2 tahun (500MB)">1Global SIM included for 2 years (500MB)</span></li>
+              <li><span class="check-icon">✓</span><span data-en="70% discount on Year-1 Obsi App subscription (RM 72)" data-bm="Diskaun 70% langganan Aplikasi Obsi Tahun 1 (RM 72)">70% discount on Year-1 Obsi App subscription (RM 72)</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <button type="button" class="invoice-drawer-btn" onclick="toggleInvoice('pro')" data-en="View Itemized Invoice Breakdown ▾" data-bm="Lihat Pecahan Invois Terperinci ▾">View Itemized Invoice Breakdown ▾</button>
+            <div class="invoice-breakdown" id="inv-pro">
+              <div class="inv-row"><span>1. Teltonika FMC130 Hardware</span><span>RM 670.00</span></div>
+              <div class="inv-row"><span>2. Installation + Geo-fencing</span><span>RM 250.00</span></div>
+              <div class="inv-row"><span>3. 1Global SIM (2 Yrs, 500MB)</span><span>RM 150.00</span></div>
+              <div class="inv-row"><span>4. Obsi Platform (70% Off Yr 1)</span><span>RM 72.00</span></div>
+              <div class="inv-row"><span>Year 1 Total / Unit</span><span>RM 1,142.00</span></div>
+            </div>
+            <div class="plan-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openPdfModal('pro')" data-en="Export PDF" data-bm="Eksport PDF">Export PDF</button>
+              <button type="button" class="btn btn-red btn-sm" onclick="selectPackageForBooking('pro')" data-en="Select Plan" data-bm="Pilih Pelan">Select Plan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Obsi Pro Max -->
+        <div class="plan-card">
+          <div>
+            <div class="plan-name">Obsi Pro Max</div>
+            <div class="plan-type" data-en="Extended hardware tier + 70% Yr-1 discount" data-bm="Pakej perkakasan lanjutan + diskaun 70% Tahun 1">Extended hardware tier + 70% Yr-1 discount</div>
+
+            <div class="plan-price-block">
+              <div class="plan-total" id="price-promax">RM 1,454.00</div>
+              <div class="plan-unit-note" id="unit-promax">RM 1,454.00 / vehicle × 1 vehicle</div>
+              <div class="plan-renewal" id="renewal-promax">Subsequent years: RM 360.00 / year (RM 360.00/unit)</div>
+            </div>
+
+            <ul class="plan-features">
+              <li><span class="check-icon">✓</span><span data-en="Outright ownership of Teltonika FMC130 tier" data-bm="Hak milik penuh pakej Teltonika FMC130">Outright ownership of Teltonika FMC130 tier</span></li>
+              <li><span class="check-icon">✓</span><span data-en="Full installation + remote engine immobilizer" data-bm="Pemasangan lengkap + matikan enjin jarak jauh">Full installation + remote engine immobilizer</span></li>
+              <li><span class="check-icon">✓</span><span data-en="1Global SIM included for 2 years (500MB)" data-bm="Termasuk SIM 1Global 2 tahun (500MB)">1Global SIM included for 2 years (500MB)</span></li>
+              <li><span class="check-icon">✓</span><span data-en="70% discount on Year-1 Obsi App subscription (RM 108)" data-bm="Diskaun 70% langganan Aplikasi Obsi Tahun 1 (RM 108)">70% discount on Year-1 Obsi App subscription (RM 108)</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <button type="button" class="invoice-drawer-btn" onclick="toggleInvoice('promax')" data-en="View Itemized Invoice Breakdown ▾" data-bm="Lihat Pecahan Invois Terperinci ▾">View Itemized Invoice Breakdown ▾</button>
+            <div class="invoice-breakdown" id="inv-promax">
+              <div class="inv-row"><span>1. Teltonika FMC130 Supply</span><span>RM 946.00</span></div>
+              <div class="inv-row"><span>2. Installation + Immobilizer</span><span>RM 250.00</span></div>
+              <div class="inv-row"><span>3. 1Global SIM (2 Yrs, 500MB)</span><span>RM 150.00</span></div>
+              <div class="inv-row"><span>4. Obsi Platform (70% Off Yr 1)</span><span>RM 108.00</span></div>
+              <div class="inv-row"><span>Year 1 Total / Unit</span><span>RM 1,454.00</span></div>
+            </div>
+            <div class="plan-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openPdfModal('promax')" data-en="Export PDF" data-bm="Eksport PDF">Export PDF</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="selectPackageForBooking('promax')" data-en="Select Plan" data-bm="Pilih Pelan">Select Plan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Everyday Protection Grid -->
+  <section id="features" class="blue-bg">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow" data-en="DAILY PEACE OF MIND" data-bm="KETENANGAN FIKIRAN HARIAN">DAILY PEACE OF MIND</span>
+          <h2 data-en="From installation to everyday driving." data-bm="Dari pemasangan hingga pemanduan harian.">From installation to everyday driving.</h2>
+        </div>
+        <p class="section-sub" data-en="Control and monitor your vehicle anytime from iOS, Android, or web browser." data-bm="Kawal dan pantau kenderaan anda bila-bila masa melalui iOS, Android, atau pelayar web.">Control and monitor your vehicle anytime from iOS, Android, or web browser.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="grid-cell">
+          <div class="icon-box">01</div>
+          <div class="cell-title" data-en="Remote Engine Immobilizer" data-bm="Matikan Enjin Jarak Jauh">Remote Engine Immobilizer</div>
+          <p class="cell-desc" data-en="Safely disable vehicle starter/fuel relay directly from the Obsi app in the event of unauthorized movement or theft." data-bm="Nyahaktifkan penghidup enjin terus daripada aplikasi Obsi sekiranya berlaku pergerakan tanpa kebenaran atau kecurian.">Safely disable vehicle starter/fuel relay directly from the Obsi app in the event of unauthorized movement or theft.</p>
+        </div>
+        <div class="grid-cell">
+          <div class="icon-box">02</div>
+          <div class="cell-title" data-en="24/7 Live GPS Map" data-bm="Peta GPS Langsung 24/7">24/7 Live GPS Map</div>
+          <p class="cell-desc" data-en="View real-time vehicle coordinates, ignition status (ON/OFF), and parked duration with high-precision GNSS satellites." data-bm="Lihat lokasi tepat kenderaan secara masa nyata, status enjin (ON/OFF), dan tempoh parkir dengan ketepatan satelit GNSS.">View real-time vehicle coordinates, ignition status (ON/OFF), and parked duration with high-precision GNSS satellites.</p>
+        </div>
+        <div class="grid-cell">
+          <div class="icon-box">03</div>
+          <div class="cell-title" data-en="Geo-Fencing Safe Zones" data-bm="Zon Selamat Geo-Fencing">Geo-Fencing Safe Zones</div>
+          <p class="cell-desc" data-en="Draw virtual boundaries around your home, condo, or office and receive instant notifications when your car enters or exits." data-bm="Tetapkan sempadan maya di sekitar rumah atau pejabat dan terima notifikasi segera apabila kereta masuk atau keluar kawasan.">Draw virtual boundaries around your home, condo, or office and receive instant notifications when your car enters or exits.</p>
+        </div>
+        <div class="grid-cell">
+          <div class="icon-box">04</div>
+          <div class="cell-title" data-en="Speeding Alerts" data-bm="Amaran Had Laju">Speeding Alerts</div>
+          <p class="cell-desc" data-en="Get alerted when family members, drivers, or valet attendants exceed your preset speed threshold." data-bm="Terima amaran apabila ahli keluarga, pemandu, atau valet memandu melebihi had laju yang anda tetapkan.">Get alerted when family members, drivers, or valet attendants exceed your preset speed threshold.</p>
+        </div>
+        <div class="grid-cell">
+          <div class="icon-box">05</div>
+          <div class="cell-title" data-en="Trip History Playback" data-bm="Main Semula Sejarah Perjalanan">Trip History Playback</div>
+          <p class="cell-desc" data-en="Review past routes, stops, timestamps, and mileage logs directly inside Obsi Server and mobile apps." data-bm="Semak semula laluan terdahulu, lokasi berhenti, masa, dan rekod jarak perjalanan terus di dalam aplikasi Obsi.">Review past routes, stops, timestamps, and mileage logs directly inside Obsi Server and mobile apps.</p>
+        </div>
+        <div class="grid-cell">
+          <div class="icon-box">06</div>
+          <div class="cell-title" data-en="Power-Cut Backup Alert" data-bm="Amaran Bateri Dipotong">Power-Cut Backup Alert</div>
+          <p class="cell-desc" data-en="Internal 170mAh Li-Ion battery keeps the tracker online and triggers an immediate tamper alert if main battery power is cut." data-bm="Bateri sandaran dalaman 170mAh mengekalkan sambungan penjejak dan menghantar amaran segera jika bateri utama dipotong.">Internal 170mAh Li-Ion battery keeps the tracker online and triggers an immediate tamper alert if main battery power is cut.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ -->
+  <section id="faq" class="alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2 data-en="Questions before you book." data-bm="Soalan lazim sebelum menempah.">Questions before you book.</h2>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+            <span data-en="What is the difference between Obsi Rent and Obsi Pro?" data-bm="Apakah perbezaan antara Obsi Rent dan Obsi Pro?">What is the difference between Obsi Rent and Obsi Pro?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a" data-en="Obsi Rent lowers your first-year upfront cost to RM 760 by renting the Teltonika FMC130 hardware (RM 120/yr rental + RM 240/yr platform). Obsi Pro (RM 1,142) gives you outright hardware ownership plus a 70% discount on your first-year platform subscription (RM 72). From Year 2 onwards, both cost RM 360/year." data-bm="Obsi Rent merendahkan kos permulaan tahun pertama kepada RM 760 melalui sewaan peranti Teltonika FMC130 (sewa RM 120/thn + platform RM 240/thn). Obsi Pro (RM 1,142) memberi anda hak milik kekal peranti serta diskaun 70% langganan tahun pertama (RM 72). Bermula Tahun 2, kedua-duanya ialah RM 360/tahun.">Obsi Rent lowers your first-year upfront cost to RM 760 by renting the Teltonika FMC130 hardware (RM 120/yr rental + RM 240/yr platform). Obsi Pro (RM 1,142) gives you outright hardware ownership plus a 70% discount on your first-year platform subscription (RM 72). From Year 2 onwards, both cost RM 360/year.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+            <span data-en="Is the SIM card data included in the package?" data-bm="Adakah data kad SIM sudah termasuk dalam pakej?">Is the SIM card data included in the package?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a" data-en="Yes. Every package includes supply, installation, and activation of a 1Global SIM card pre-loaded with 500MB data for a full 2-year communication subscription between your tracker and Obsi Server." data-bm="Ya. Setiap pakej merangkumi pembekalan, pemasangan, dan pengaktifan kad SIM 1Global dengan data 500MB untuk langganan komunikasi penuh selama 2 tahun antara penjejak dan pelayan Obsi.">Yes. Every package includes supply, installation, and activation of a 1Global SIM card pre-loaded with 500MB data for a full 2-year communication subscription between your tracker and Obsi Server.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+            <span data-en="Is the engine immobilizer safe to use?" data-bm="Adakah fungsi matikan enjin (immobilizer) selamat digunakan?">Is the engine immobilizer safe to use?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a" data-en="Yes. Our technicians wire the relay cleanly into your vehicle's starter/ignition circuit so it prevents engine restart or brings the vehicle to a safe stop according to configured safety rules." data-bm="Ya. Juruteknik kami menyambung geganti (relay) dengan kemas pada litar penghidup kenderaan supaya ia menghalang enjin dihidupkan semula dengan selamat.">Yes. Our technicians wire the relay cleanly into your vehicle's starter/ignition circuit so it prevents engine restart or brings the vehicle to a safe stop according to configured safety rules.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+            <span data-en="Can I download an official PDF quotation before deciding?" data-bm="Bolehkah saya muat turun sebut harga PDF rasmi sebelum membuat keputusan?">Can I download an official PDF quotation before deciding?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-a" data-en="Yes. Click any 'Export PDF' button in the pricing section above to generate and download an instant itemized quotation from ZAZ Digital Solutions Sdn Bhd." data-bm="Ya. Klik mana-mana butang 'Eksport PDF' di bahagian harga di atas untuk menjana dan memuat turun sebut harga terperinci rasmi daripada ZAZ Digital Solutions Sdn Bhd.">Yes. Click any 'Export PDF' button in the pricing section above to generate and download an instant itemized quotation from ZAZ Digital Solutions Sdn Bhd.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Booking Form -->
+  <section id="booking">
+    <div class="container">
+      <div class="booking-wrap">
+        <div>
+          <span class="eyebrow" data-en="BOOK INSTALLATION" data-bm="TEMPAH PEMASANGAN">BOOK INSTALLATION</span>
+          <h2 data-en="Tell us about your vehicle." data-bm="Beritahu kami tentang kenderaan anda.">Tell us about your vehicle.</h2>
+          <p class="cell-desc" style="margin: 14px 0 28px;" data-en="Send your vehicle details directly to our Kuala Lumpur installation team via WhatsApp to schedule your slot." data-bm="Hantar butiran kenderaan anda terus kepada pasukan pemasangan kami di Kuala Lumpur melalui WhatsApp untuk menempah slot.">Send your vehicle details directly to our Kuala Lumpur installation team via WhatsApp to schedule your slot.</p>
+
+          <div class="summary-box">
+            <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--brand-blue); margin-bottom: 12px;">LIVE ESTIMATE</div>
+            <div class="spec-item"><span>Selected Plan</span><span id="estPackageName">Obsi Pro × 1</span></div>
+            <div class="spec-item"><span>Year 1 Total</span><span id="estYear1" style="color: var(--brand-blue);">RM 1,142.00</span></div>
+            <div class="spec-item" style="border:none; padding-bottom:0;"><span>Year 2+ Renewal</span><span id="estYear2">RM 360.00 / yr</span></div>
+          </div>
+        </div>
+
+        <form class="form-grid" onsubmit="sendWhatsAppBooking(event)">
+          <div class="form-group">
+            <label for="bookName" data-en="Full Name" data-bm="Nama Penuh">Full Name</label>
+            <input type="text" id="bookName" required placeholder="e.g. Ahmad Daniel" />
+          </div>
+          <div class="form-group">
+            <label for="bookPhone" data-en="Phone / WhatsApp" data-bm="No. Telefon / WhatsApp">Phone / WhatsApp</label>
+            <input type="tel" id="bookPhone" required placeholder="e.g. 012-3456789" />
+          </div>
+          <div class="form-group">
+            <label for="bookPackage" data-en="Package" data-bm="Pakej Pilihan">Package</label>
+            <select id="bookPackage" onchange="updateBookingEstimate()">
+              <option value="rent">Obsi Rent — RM 760 / unit</option>
+              <option value="pro" selected>Obsi Pro — RM 1,142 / unit</option>
+              <option value="promax">Obsi Pro Max — RM 1,454 / unit</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bookQty" data-en="Number of Vehicles" data-bm="Bilangan Kenderaan">Number of Vehicles</label>
+            <input type="number" id="bookQty" min="1" max="50" value="1" oninput="updateBookingEstimate()" />
+          </div>
+          <div class="form-group full">
+            <label for="bookVehicle" data-en="Car Make &amp; Model" data-bm="Jenama &amp; Model Kereta">Car Make &amp; Model</label>
+            <input type="text" id="bookVehicle" required placeholder="e.g. Honda Civic FE / Toyota Hilux / Perodua Myvi" />
+          </div>
+          <div class="form-group full">
+            <label for="bookNotes" data-en="Preferred Location / Date (Optional)" data-bm="Lokasi / Tarikh Pilihan (Pilihan)">Preferred Location / Date (Optional)</label>
+            <textarea id="bookNotes" rows="3" placeholder="e.g. Sentul / Klang Valley, Saturday morning"></textarea>
+          </div>
+          <div class="form-group full">
+            <button type="submit" class="btn btn-red" style="width:100%;" data-en="Send Booking via WhatsApp →" data-bm="Hantar Tempahan Melalui WhatsApp →">Send Booking via WhatsApp →
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. ZAZ Digital Malaysia Team Banner -->
+  <div class="team-banner">
+    <div class="container">
+      <span class="eyebrow">ZAZ DIGITAL SOLUTIONS SDN BHD</span>
+      <h2 data-en="Talk through your vehicle security with our Malaysia team." data-bm="Bincang keselamatan kenderaan anda bersama pasukan Malaysia kami.">Talk through your vehicle security with our Malaysia team.</h2>
+      <p data-en="Based at Sentul Point, Kuala Lumpur. Reach out directly for installation scheduling or custom multi-vehicle enquiries." data-bm="Berpangkalan di Sentul Point, Kuala Lumpur. Hubungi kami terus untuk jadual pemasangan atau pertanyaan pakej.">Based at Sentul Point, Kuala Lumpur. Reach out directly for installation scheduling or custom multi-vehicle enquiries.</p>
+      <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <a href="https://wa.me/60133377860" target="_blank" class="btn btn-red" data-en="WhatsApp Now" data-bm="WhatsApp Sekarang">WhatsApp Now</a>
+        <a href="b2b.html" class="btn btn-outline-light" data-en="Switch to B2B Fleet Page →" data-bm="Lihat Halaman Fleet B2B →">Switch to B2B Fleet Page →</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+        <img src="img/logo.png" alt="ZAZ Digital Solutions Sdn Bhd" style="height:24px; width:auto;" />
+        <span>• A-40-21, Sentul Point, Jalan Sentul Pasar, 51000 Kuala Lumpur</span>
+      </div>
+      <div>Tel: 013-3377860 • Hardware: Teltonika FMC130</div>
+    </div>
+  </footer>
+
+  <!-- PDF Quotation Export Modal -->
+  <div class="modal-backdrop" id="pdfModal" onclick="if(event.target===this) closePdfModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" style="margin-bottom:6px;">INSTANT QUOTATION GENERATOR</span>
+          <h3 style="font-size:1.25rem;">Export Official PDF Quote</h3>
+        </div>
+        <button type="button" class="modal-close" onclick="closePdfModal()">×</button>
+      </div>
+      <form class="form-grid" onsubmit="generateQuotationPDF(event)">
+        <div class="form-group">
+          <label for="pdfPlanSelect">Package</label>
+          <select id="pdfPlanSelect">
+            <option value="rent">Obsi Rent (RM 760/unit)</option>
+            <option value="pro" selected>Obsi Pro (RM 1,142/unit)</option>
+            <option value="promax">Obsi Pro Max (RM 1,454/unit)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="pdfQtyInput">Vehicles</label>
+          <input type="number" id="pdfQtyInput" min="1" max="100" value="1" />
+        </div>
+        <div class="form-group full">
+          <label for="pdfClientName">Your Name</label>
+          <input type="text" id="pdfClientName" placeholder="e.g. Ahmad Daniel" />
+        </div>
+        <div class="form-group">
+          <label for="pdfClientCompany">Company (Optional)</label>
+          <input type="text" id="pdfClientCompany" placeholder="Personal / Optional" />
+        </div>
+        <div class="form-group">
+          <label for="pdfClientPhone">Phone Number</label>
+          <input type="tel" id="pdfClientPhone" placeholder="e.g. 012-3456789" />
+        </div>
+        <div class="form-group full" style="margin-top:6px;">
+          <button type="submit" class="btn btn-red" style="width:100%;">Download Official Quotation (.PDF)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script>
+    const ZAZ_PDF_LOGO = "img/logowhite.png";
+    const PLANS = {
+      rent: {
+        id: 'rent',
+        name: 'Obsi Rent',
+        firstYearUnit: 760,
+        subsequentUnit: 360,
+        items: [
+          { desc: 'Rental of Teltonika FMC130 4G LTE Cat 1 tracker (CAN adapter & fuel control support)', yr1: 120, yr2: 120 },
+          { desc: 'Professional hidden installation (immobilizer, speed monitoring, GPS tracking)', yr1: 250, yr2: 0 },
+          { desc: '1Global SIM card (2-year data subscription, 500MB) connected to Obsi Server', yr1: 150, yr2: 0 },
+          { desc: 'Yearly platform subscription on Obsi Server & Obsi mobile/web apps', yr1: 240, yr2: 240 }
+        ]
+      },
+      pro: {
+        id: 'pro',
+        name: 'Obsi Pro',
+        firstYearUnit: 1142,
+        subsequentUnit: 360,
+        items: [
+          { desc: 'Supply of Teltonika FMC130 4G LTE Cat 1 tracker (CAN adapter & fuel control support)', yr1: 670, yr2: 0 },
+          { desc: 'Professional hidden installation (immobilizer, speed monitoring, GPS tracking, geo-fencing)', yr1: 250, yr2: 0 },
+          { desc: '1Global SIM card (2-year data subscription, 500MB) connected to Obsi Server', yr1: 150, yr2: 0 },
+          { desc: 'First year platform subscription on Obsi Server & Obsi apps (Special 70% Discount)', yr1: 72, yr2: 360 }
+        ]
+      },
+      promax: {
+        id: 'promax',
+        name: 'Obsi Pro Max',
+        firstYearUnit: 1454,
+        subsequentUnit: 360,
+        items: [
+          { desc: 'Supply of Teltonika FMC130 4G LTE Cat 1 tracker (CAN adapter & fuel control support)', yr1: 946, yr2: 0 },
+          { desc: 'Professional hidden installation (immobilizer, speed monitoring, GPS tracking, geo-fencing)', yr1: 250, yr2: 0 },
+          { desc: '1Global SIM card (2-year data subscription, 500MB) connected to Obsi Server', yr1: 150, yr2: 0 },
+          { desc: 'First year platform subscription on Obsi Server & Obsi apps (Special 70% Discount)', yr1: 108, yr2: 360 }
+        ]
+      }
+    };
+
+    let currentQty = 1;
+    let currentLang = 'en';
+
+    function formatRM(num) {
+      return 'RM ' + num.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function updatePricing(qty) {
+      currentQty = Math.max(1, parseInt(qty) || 1);
+      document.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.qty) === currentQty);
+      });
+      const customInput = document.getElementById('customQtyInput');
+      if (customInput && document.activeElement !== customInput) {
+        customInput.value = currentQty;
+      }
+
+      Object.values(PLANS).forEach(plan => {
+        const yr1Total = plan.firstYearUnit * currentQty;
+        const yr2Total = plan.subsequentUnit * currentQty;
+        const totalEl = document.getElementById('price-' + plan.id);
+        const unitEl = document.getElementById('unit-' + plan.id);
+        const renEl = document.getElementById('renewal-' + plan.id);
+        if (totalEl) totalEl.textContent = formatRM(yr1Total);
+        if (unitEl) {
+          unitEl.textContent = currentLang === 'en'
+            ? `${formatRM(plan.firstYearUnit)} / vehicle × ${currentQty} ${currentQty > 1 ? 'vehicles' : 'vehicle'}`
+            : `${formatRM(plan.firstYearUnit)} / kenderaan × ${currentQty} kenderaan`;
+        }
+        if (renEl) {
+          renEl.textContent = currentLang === 'en'
+            ? `Subsequent years: ${formatRM(yr2Total)} / year (${formatRM(plan.subsequentUnit)}/unit)`
+            : `Tahun seterusnya: ${formatRM(yr2Total)} / tahun (${formatRM(plan.subsequentUnit)}/unit)`;
+        }
+      });
+
+      const formQty = document.getElementById('bookQty');
+      if (formQty) formQty.value = currentQty;
+      updateBookingEstimate();
+    }
+
+    function toggleInvoice(planId) {
+      const el = document.getElementById('inv-' + planId);
+      if (el) el.classList.toggle('open');
+    }
+
+    function openPdfModal(planId) {
+      if (planId) document.getElementById('pdfPlanSelect').value = planId;
+      document.getElementById('pdfQtyInput').value = currentQty;
+      document.getElementById('pdfModal').classList.add('open');
+    }
+
+    function closePdfModal() {
+      document.getElementById('pdfModal').classList.remove('open');
+    }
+
+    function generateQuotationPDF(e) {
+      if (e) e.preventDefault();
+      const planId = document.getElementById('pdfPlanSelect').value;
+      const qty = Math.max(1, parseInt(document.getElementById('pdfQtyInput').value) || 1);
+      const clientName = document.getElementById('pdfClientName').value.trim() || 'Valued Vehicle Owner';
+      const clientCompany = document.getElementById('pdfClientCompany').value.trim();
+      const clientPhone = document.getElementById('pdfClientPhone').value.trim() || '-';
+      const plan = PLANS[planId];
+
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        window.print();
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+      const pageWidth = doc.internal.pageSize.getWidth();
+
+      // ZAZ Brand Blue Top Banner (#1652A5)
+      doc.setFillColor(22, 82, 165);
+      doc.rect(0, 0, pageWidth, 108, 'F');
+
+      // Embed Official ZAZ Digital Solutions Logo
+      try {
+        doc.addImage(ZAZ_PDF_LOGO, 'PNG', 36, 18, 175, 59);
+      } catch (err) {
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(16);
+        doc.text('ZAZ DIGITAL SOLUTIONS SDN BHD', 40, 44);
+      }
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.5);
+      doc.setTextColor(235, 242, 252);
+      doc.text('A-40-21, Sentul Point, Jalan Sentul Pasar, 51000 Kuala Lumpur  |  Tel: 013-3377860', 40, 94);
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(14);
+      doc.setTextColor(255, 255, 255);
+      doc.text('OFFICIAL QUOTATION', pageWidth - 40, 42, { align: 'right' });
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(235, 242, 252);
+      const todayStr = new Date().toLocaleDateString('en-GB');
+      const refNo = 'OBSI-B2C-' + Math.floor(100000 + Math.random() * 900000);
+      doc.text('Ref: ' + refNo, pageWidth - 40, 58, { align: 'right' });
+      doc.text('Date: ' + todayStr, pageWidth - 40, 73, { align: 'right' });
+
+      // Client & Package Summary
+      doc.setTextColor(15, 23, 42);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.text('PREPARED FOR:', 40, 136);
+      doc.setFont('helvetica', 'normal');
+      let yCursor = 152;
+      if (clientCompany) {
+        doc.setFont('helvetica', 'bold');
+        doc.text(clientCompany, 40, yCursor);
+        doc.setFont('helvetica', 'normal');
+        yCursor += 15;
+      }
+      doc.text('Attn: ' + clientName, 40, yCursor);
+      yCursor += 15;
+      doc.text('Contact: ' + clientPhone, 40, yCursor);
+
+      doc.setFont('helvetica', 'bold');
+      doc.text('PACKAGE SUMMARY:', pageWidth - 230, 136);
+      doc.setFont('helvetica', 'normal');
+      doc.text('Selected Tier: ' + plan.name + ' (Personal B2C)', pageWidth - 230, 152);
+      doc.text('Hardware: Teltonika FMC130 (4G LTE Cat 1)', pageWidth - 230, 167);
+      doc.text('Quantity: ' + qty + (qty > 1 ? ' Vehicles' : ' Vehicle'), pageWidth - 230, 182);
+
+      // Line Items Table
+      const rows = plan.items.map((item, idx) => [
+        String(idx + 1),
+        item.desc,
+        String(qty),
+        formatRM(item.yr1),
+        formatRM(item.yr1 * qty),
+        item.yr2 > 0 ? formatRM(item.yr2 * qty) + '/yr' : 'Included'
+      ]);
+
+      doc.autoTable({
+        startY: 208,
+        head: [['#', 'Description', 'Qty', 'Unit (Yr 1)', 'Total (Yr 1)', 'Year 2+']],
+        body: rows,
+        theme: 'grid',
+        headStyles: { fillColor: [22, 82, 165], textColor: [255, 255, 255], fontSize: 8.5 },
+        bodyStyles: { fontSize: 8.5, textColor: [30, 41, 59], cellPadding: 7 },
+        columnStyles: {
+          0: { cellWidth: 24, halign: 'center' },
+          1: { cellWidth: 225 },
+          2: { cellWidth: 34, halign: 'center' },
+          3: { cellWidth: 72, halign: 'right' },
+          4: { cellWidth: 80, halign: 'right' },
+          5: { cellWidth: 80, halign: 'right' }
+        }
+      });
+
+      const finalY = doc.lastAutoTable.finalY + 18;
+      const grandYr1 = plan.firstYearUnit * qty;
+      const grandYr2 = plan.subsequentUnit * qty;
+
+      // Totals Box
+      doc.setFillColor(244, 247, 252);
+      doc.rect(pageWidth - 275, finalY, 235, 64, 'F');
+      doc.setDrawColor(203, 213, 225);
+      doc.rect(pageWidth - 275, finalY, 235, 64, 'S');
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10.5);
+      doc.setTextColor(15, 23, 42);
+      doc.text('Total First Year:', pageWidth - 263, finalY + 24);
+      doc.setTextColor(22, 82, 165);
+      doc.text(formatRM(grandYr1), pageWidth - 52, finalY + 24, { align: 'right' });
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(71, 85, 105);
+      doc.text('Subsequent Annual Renewal:', pageWidth - 263, finalY + 46);
+      doc.setFont('helvetica', 'bold');
+      doc.text(formatRM(grandYr2) + ' / yr', pageWidth - 52, finalY + 46, { align: 'right' });
+
+      // Terms & Notes
+      const notesY = finalY + 92;
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9.5);
+      doc.setTextColor(15, 23, 42);
+      doc.text('Terms & Key Notes:', 40, notesY);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.5);
+      doc.setTextColor(71, 85, 105);
+      const notes = [
+        '1. Hardware supplied is genuine Teltonika FMC130 (4G LTE Cat 1, 10-30V DC, internal 170mAh backup battery).',
+        '2. 1Global SIM card includes 2-year data connectivity (500MB) between tracker and Obsi Server.',
+        '3. Subsequent annual platform subscription is RM 360.00/vehicle/year (Obsi Rent includes RM 120 rental + RM 240 platform).',
+        '4. Quotation validity: 30 days from date of issue. For installation scheduling, contact ZAZ Digital Solutions at 013-3377860.'
+      ];
+      notes.forEach((line, i) => doc.text(line, 40, notesY + 16 + (i * 14)));
+
+      doc.save(`Obsi-B2C-Quotation-${plan.name.replace(/\s+/g, '')}-${qty}Units.pdf`);
+      closePdfModal();
+    }
+
+    function selectPackageForBooking(planId) {
+      const select = document.getElementById('bookPackage');
+      if (select) select.value = planId;
+      updateBookingEstimate();
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function updateBookingEstimate() {
+      const planId = document.getElementById('bookPackage').value;
+      const qty = Math.max(1, parseInt(document.getElementById('bookQty').value) || 1);
+      const plan = PLANS[planId];
+      const yr1 = plan.firstYearUnit * qty;
+      const yr2 = plan.subsequentUnit * qty;
+      document.getElementById('estPackageName').textContent = `${plan.name} × ${qty}`;
+      document.getElementById('estYear1').textContent = formatRM(yr1);
+      document.getElementById('estYear2').textContent = formatRM(yr2) + ' / yr';
+    }
+
+    function sendWhatsAppBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('bookName').value.trim();
+      const phone = document.getElementById('bookPhone').value.trim();
+      const vehicleType = document.getElementById('bookVehicle').value.trim();
+      const planId = document.getElementById('bookPackage').value;
+      const qty = Math.max(1, parseInt(document.getElementById('bookQty').value) || 1);
+      const notes = document.getElementById('bookNotes').value.trim();
+      const plan = PLANS[planId];
+
+      const lines = [
+        `Hi ZAZ Digital Solutions, I would like to enquire about *Obsi GPS Tracking (Personal B2C)*:`,
+        `• Name: ${name}`,
+        `• Contact: ${phone}`,
+        `• Package: ${plan.name}`,
+        `• Quantity: ${qty} vehicle(s)`,
+        `• Car Model: ${vehicleType}`,
+        `• Est. Year 1 Total: ${formatRM(plan.firstYearUnit * qty)}`,
+        notes ? `• Notes: ${notes}` : null
+      ].filter(Boolean);
+
+      const url = 'https://wa.me/60133377860?text=' + encodeURIComponent(lines.join('\n'));
+      window.open(url, '_blank');
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+      updatePricing(currentQty);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updatePricing(1);
+    });
+  </script>
+</body>
+</html>
