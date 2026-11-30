@@ -66,7 +66,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -75,18 +75,19 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 76px;
-  gap: 16px;
+  height: 72px;
+  gap: 14px;
 }
 
 .brand-group {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .zaz-logo-img {
-  height: 44px;
+  height: 40px;
   width: auto;
   display: block;
 }
@@ -95,41 +96,69 @@ a {
   border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
+.plan-card.coming-soon {
+  background: #F8FAFC;
+  border: 1px dashed var(--border-strong);
+}
+
+.plan-badge-soon {
+  background: #475569;
+  box-shadow: none;
+}
+
+.btn-disabled {
+  background: #E2E8F0;
+  color: #64748B;
+  cursor: not-allowed;
+  border-color: #CBD5E1;
+}
+
+.btn-disabled:hover {
+  transform: none;
+}
+
 .brand-divider {
   width: 1px;
-  height: 24px;
+  height: 22px;
   background: var(--border-strong);
 }
 
 .obsi-wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   font-weight: 800;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   letter-spacing: -0.02em;
   color: var(--brand-blue);
+  white-space: nowrap;
 }
 
 .brand-tag {
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-family: var(--font-mono);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   padding: 3px 8px;
   border-radius: 999px;
   background: var(--brand-blue-light);
   color: var(--brand-blue);
+  white-space: nowrap;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
-  font-size: 0.88rem;
+  gap: 18px;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-secondary);
+}
+
+.nav-links a {
+  white-space: nowrap;
+  transition: color 0.15s ease;
 }
 
 .nav-links a:hover {
@@ -139,20 +168,22 @@ a {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .segment-switch {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 13px;
+  gap: 5px;
+  padding: 7px 11px;
   border-radius: 6px;
   border: 1px solid var(--border-strong);
   background: var(--bg-soft);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-primary);
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 
@@ -160,6 +191,205 @@ a {
   border-color: var(--brand-blue);
   color: var(--brand-blue);
   background: var(--brand-blue-light);
+}
+
+/* Burger Button & Mobile Drawer */
+.burger-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  width: 38px;
+  height: 36px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.burger-btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(22, 82, 165, 0.2);
+}
+
+.burger-btn.open {
+  background: var(--brand-blue-light);
+  border-color: var(--brand-blue);
+}
+
+.burger-btn span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.burger-btn.open span {
+  background: var(--brand-blue);
+}
+
+.burger-btn.open span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.burger-btn.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.burger-btn.open span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+@keyframes slideDownMenu {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mobile-menu {
+  display: none;
+  background: #FFFFFF;
+  border-top: 2px solid var(--brand-blue);
+  border-bottom: 1px solid var(--border-strong);
+  padding: 12px 20px 20px;
+  box-shadow: 0 20px 38px -10px rgba(15, 23, 42, 0.16);
+}
+
+.mobile-menu.open {
+  display: block;
+  animation: slideDownMenu 0.2s ease-out;
+}
+
+.mobile-menu-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 4px 4px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.mobile-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 6px;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: all 0.15s ease;
+}
+
+.mobile-nav-item:last-child {
+  border-bottom: none;
+}
+
+.mobile-nav-item:hover,
+.mobile-nav-item:active {
+  background: var(--bg-soft);
+  padding-left: 10px;
+  padding-right: 10px;
+  border-radius: 8px;
+}
+
+.mobile-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mobile-nav-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--brand-blue-light);
+  color: var(--brand-blue);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.mobile-nav-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-nav-title {
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.mobile-nav-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.mobile-nav-arrow {
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  font-weight: 700;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.mobile-nav-item:hover .mobile-nav-arrow {
+  color: var(--brand-blue);
+  transform: translateX(3px);
+}
+
+.mobile-drawer-actions {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.mobile-b2b-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-radius: 8px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-strong);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--brand-blue);
+}
+
+.mobile-b2b-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  background: var(--brand-blue);
+  color: #FFFFFF;
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-right: 6px;
+}
+
+.mobile-drawer-footer {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
 }
 
 .lang-toggle {
@@ -985,6 +1215,11 @@ footer {
   gap: 16px;
 }
 
+@media (max-width: 1080px) {
+  .nav-links, .desktop-segment { display: none; }
+  .burger-btn { display: inline-flex; }
+}
+
 @media (max-width: 960px) {
   .hero-metrics { grid-template-columns: repeat(2, 1fr); }
   .metric-cell:nth-child(2) { border-right: none; }
@@ -994,12 +1229,23 @@ footer {
   .grid-3 .grid-cell:nth-last-child(-n+3) { border-bottom: 1px solid var(--border-subtle); }
   .grid-3 .grid-cell:last-child { border-bottom: none; }
   .hardware-studio { border-left: none; border-top: 1px solid var(--border-subtle); }
-  .nav-links { display: none; }
 }
 
 @media (max-width: 600px) {
+  .container { padding: 0 16px; }
+  .nav-inner { height: 64px; gap: 8px; }
+  .brand-group { gap: 8px; }
+  .zaz-logo-img { height: 28px; }
+  .brand-divider { display: none; }
+  .obsi-wordmark { font-size: 1rem; gap: 5px; }
+  .brand-tag { font-size: 0.58rem; padding: 2px 6px; }
+  section, .hero, .team-banner { padding: 56px 0; }
+  .hero-cta-row { flex-direction: column; align-items: stretch; }
+  .metric-cell { padding: 16px; }
+  .metric-val { font-size: 1.15rem; }
+  .grid-cell, .hardware-copy, .hardware-studio, .plan-card, .modal-box { padding: 24px 18px; }
+  .pricing-controls { padding: 14px 16px; }
   .form-grid, .plan-actions { grid-template-columns: 1fr; }
-  .zaz-logo-img { height: 24px; }
 }
 </style>
 </head>
@@ -1028,11 +1274,100 @@ footer {
       </nav>
 
       <div class="nav-actions">
-        <a href="b2b.html" class="segment-switch" data-en="For Business / Fleet →" data-bm="Untuk Syarikat / Fleet →">For Business / Fleet →</a>
+        <a href="b2b.html" class="segment-switch desktop-segment" data-en="For Business / Fleet →" data-bm="Untuk Syarikat / Fleet →">For Business / Fleet →</a>
         <div class="lang-toggle">
           <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
           <button type="button" class="lang-btn" data-lang="bm" onclick="setLanguage('bm')">BM</button>
         </div>
+        <button type="button" id="burgerBtn" class="burger-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu-label" data-en="NAVIGATION" data-bm="NAVIGASI UTAMA">NAVIGATION</div>
+      <nav class="mobile-nav-list">
+        <a href="#included" class="mobile-nav-item" onclick="closeMobileMenu()">
+          <div class="mobile-nav-left">
+            <span class="mobile-nav-icon">
+              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </span>
+            <div class="mobile-nav-text">
+              <span class="mobile-nav-title" data-en="What You Get" data-bm="Apa Anda Dapat">What You Get</span>
+              <span class="mobile-nav-sub" data-en="All-inclusive setup &amp; 2-yr SIM" data-bm="Pemasangan lengkap &amp; SIM 2 tahun">All-inclusive setup &amp; 2-yr SIM</span>
+            </div>
+          </div>
+          <span class="mobile-nav-arrow">›</span>
+        </a>
+
+        <a href="#hardware" class="mobile-nav-item" onclick="closeMobileMenu()">
+          <div class="mobile-nav-left">
+            <span class="mobile-nav-icon">
+              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+            </span>
+            <div class="mobile-nav-text">
+              <span class="mobile-nav-title" data-en="Teltonika FMC130" data-bm="Peranti FMC130">Teltonika FMC130</span>
+              <span class="mobile-nav-sub" data-en="European 4G LTE Cat 1 hardware" data-bm="Perkakasan GPS 4G LTE buatan Eropah">European 4G LTE Cat 1 hardware</span>
+            </div>
+          </div>
+          <span class="mobile-nav-arrow">›</span>
+        </a>
+
+        <a href="#pricing" class="mobile-nav-item" onclick="closeMobileMenu()">
+          <div class="mobile-nav-left">
+            <span class="mobile-nav-icon">
+              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </span>
+            <div class="mobile-nav-text">
+              <span class="mobile-nav-title" data-en="Pricing &amp; PDF Quote" data-bm="Harga &amp; Sebut Harga PDF">Pricing &amp; PDF Quote</span>
+              <span class="mobile-nav-sub" data-en="Obsi Rent &amp; Obsi Pro plans" data-bm="Pelan Obsi Rent &amp; Obsi Pro">Obsi Rent &amp; Obsi Pro plans</span>
+            </div>
+          </div>
+          <span class="mobile-nav-arrow">›</span>
+        </a>
+
+        <a href="#features" class="mobile-nav-item" onclick="closeMobileMenu()">
+          <div class="mobile-nav-left">
+            <span class="mobile-nav-icon">
+              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <div class="mobile-nav-text">
+              <span class="mobile-nav-title" data-en="Daily Protection" data-bm="Perlindungan Harian">Daily Protection</span>
+              <span class="mobile-nav-sub" data-en="Engine cut, geo-fence &amp; live map" data-bm="Matikan enjin, geo-fence &amp; peta langsung">Engine cut, geo-fence &amp; live map</span>
+            </div>
+          </div>
+          <span class="mobile-nav-arrow">›</span>
+        </a>
+
+        <a href="#faq" class="mobile-nav-item" onclick="closeMobileMenu()">
+          <div class="mobile-nav-left">
+            <span class="mobile-nav-icon">
+              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </span>
+            <div class="mobile-nav-text">
+              <span class="mobile-nav-title" data-en="FAQ" data-bm="Soalan Lazim">FAQ</span>
+              <span class="mobile-nav-sub" data-en="Common questions before booking" data-bm="Jawapan pantas sebelum menempah">Common questions before booking</span>
+            </div>
+          </div>
+          <span class="mobile-nav-arrow">›</span>
+        </a>
+      </nav>
+
+      <div class="mobile-drawer-actions">
+        <a href="#booking" class="btn btn-red btn-sm" style="width:100%;" onclick="closeMobileMenu()" data-en="Book Installation Now →" data-bm="Tempah Pemasangan Sekarang →">Book Installation Now →</a>
+        <a href="b2b.html" class="mobile-b2b-card">
+          <span><span class="mobile-b2b-badge">B2B</span><span data-en="Business &amp; Fleet Portal" data-bm="Portal Syarikat &amp; Fleet">Business &amp; Fleet Portal</span></span>
+          <span>→</span>
+        </a>
+      </div>
+
+      <div class="mobile-drawer-footer">
+        <span>ZAZ Digital Solutions</span>
+        <a href="https://wa.me/60133377860" target="_blank" style="color:var(--brand-blue); font-weight:700;">013-3377860</a>
       </div>
     </div>
   </header>
@@ -1172,7 +1507,7 @@ footer {
         <div class="plan-card">
           <div>
             <div class="plan-name">Obsi Rent</div>
-            <div class="plan-type" data-en="Low upfront device rental plan" data-bm="Pelan sewaan peranti permulaan rendah">Low upfront device rental plan</div>
+            <div class="plan-type" data-en="Low upfront device rental (RM 10/mo tracker + RM 20/mo app)" data-bm="Sewaan peranti permulaan rendah (RM 10/bln peranti + RM 20/bln aplikasi)">Low upfront device rental (RM 10/mo tracker + RM 20/mo app)</div>
 
             <div class="plan-price-block">
               <div class="plan-total" id="price-rent">RM 760.00</div>
@@ -1181,20 +1516,20 @@ footer {
             </div>
 
             <ul class="plan-features">
-              <li><span class="check-icon">✓</span><span data-en="Teltonika FMC130 4G LTE tracker rental" data-bm="Sewaan penjejak 4G LTE Teltonika FMC130">Teltonika FMC130 4G LTE tracker rental</span></li>
-              <li><span class="check-icon">✓</span><span data-en="Full hidden installation + engine immobilizer" data-bm="Pemasangan tersembunyi + matikan enjin">Full hidden installation + engine immobilizer</span></li>
-              <li><span class="check-icon">✓</span><span data-en="1Global SIM included for 2 years (500MB)" data-bm="Termasuk SIM 1Global 2 tahun (500MB)">1Global SIM included for 2 years (500MB)</span></li>
-              <li><span class="check-icon">✓</span><span data-en="Obsi Server &amp; mobile app live monitoring" data-bm="Pemantauan langsung pelayan &amp; aplikasi Obsi">Obsi Server &amp; mobile app live monitoring</span></li>
+              <li><span class="check-icon">✓</span><span data-en="Teltonika FMC130 4G LTE rental (RM 10/month)" data-bm="Sewaan penjejak 4G LTE Teltonika FMC130 (RM 10/bulan)">Teltonika FMC130 4G LTE rental (RM 10/month)</span></li>
+              <li><span class="check-icon">✓</span><span data-en="Installation + immobilizer, speed &amp; geo-fencing" data-bm="Pemasangan + immobilizer, had laju &amp; geo-fencing">Installation + immobilizer, speed &amp; geo-fencing</span></li>
+              <li><span class="check-icon">✓</span><span data-en="1Global SIM included (max 2 years, 500MB data)" data-bm="Termasuk SIM 1Global (maks. 2 tahun, data 500MB)">1Global SIM included (max 2 years, 500MB data)</span></li>
+              <li><span class="check-icon">✓</span><span data-en="Obsi Server &amp; apps live monitoring (RM 20/month)" data-bm="Pemantauan langsung pelayan &amp; aplikasi Obsi (RM 20/bulan)">Obsi Server &amp; apps live monitoring (RM 20/month)</span></li>
             </ul>
           </div>
 
           <div>
-            <button type="button" class="invoice-drawer-btn" onclick="toggleInvoice('rent')" data-en="View Itemized Invoice Breakdown ▾" data-bm="Lihat Pecahan Invois Terperinci ▾">View Itemized Invoice Breakdown ▾</button>
+            <button type="button" class="invoice-drawer-btn" onclick="toggleInvoice('rent')" data-en="View Itemized Quotation Breakdown ▾" data-bm="Lihat Pecahan Sebut Harga Terperinci ▾">View Itemized Quotation Breakdown ▾</button>
             <div class="invoice-breakdown" id="inv-rent">
-              <div class="inv-row"><span>1. Tracker Rental (Yr 1)</span><span>RM 120.00</span></div>
-              <div class="inv-row"><span>2. Installation + Immobilizer</span><span>RM 250.00</span></div>
-              <div class="inv-row"><span>3. 1Global SIM (2 Yrs, 500MB)</span><span>RM 150.00</span></div>
-              <div class="inv-row"><span>4. Obsi Platform (Yr 1)</span><span>RM 240.00</span></div>
+              <div class="inv-row"><span>1. Tracker Rental (RM 10/mo)</span><span>RM 120.00</span></div>
+              <div class="inv-row"><span>2. Installation + Geo-fencing</span><span>RM 250.00</span></div>
+              <div class="inv-row"><span>3. 1Global SIM (Max 2 Yrs, 500MB)</span><span>RM 150.00</span></div>
+              <div class="inv-row"><span>4. Obsi Platform (RM 20/mo)</span><span>RM 240.00</span></div>
               <div class="inv-row"><span>Year 1 Total / Unit</span><span>RM 760.00</span></div>
             </div>
             <div class="plan-actions">
@@ -1209,28 +1544,28 @@ footer {
           <span class="plan-badge" data-en="Most Popular" data-bm="Paling Popular">Most Popular</span>
           <div>
             <div class="plan-name">Obsi Pro</div>
-            <div class="plan-type" data-en="Outright hardware ownership + 70% Yr-1 discount" data-bm="Hak milik kekal peranti + diskaun 70% Tahun 1">Outright hardware ownership + 70% Yr-1 discount</div>
+            <div class="plan-type" data-en="Outright hardware ownership + lower RM 20/mo renewal" data-bm="Hak milik kekal peranti + pembaharuan rendah RM 20/bln">Outright hardware ownership + lower RM 20/mo renewal</div>
 
             <div class="plan-price-block">
               <div class="plan-total" id="price-pro">RM 1,142.00</div>
               <div class="plan-unit-note" id="unit-pro">RM 1,142.00 / vehicle × 1 vehicle</div>
-              <div class="plan-renewal" id="renewal-pro">Subsequent years: RM 360.00 / year (RM 360.00/unit)</div>
+              <div class="plan-renewal" id="renewal-pro">Subsequent years: RM 240.00 / year (RM 240.00/unit)</div>
             </div>
 
             <ul class="plan-features">
               <li><span class="check-icon">✓</span><span data-en="Own the Teltonika FMC130 4G tracker outright" data-bm="Miliki peranti Teltonika FMC130 4G sepenuhnya">Own the Teltonika FMC130 4G tracker outright</span></li>
               <li><span class="check-icon">✓</span><span data-en="Installation + immobilizer, speed &amp; geo-fencing" data-bm="Pemasangan + immobilizer, had laju &amp; geo-fencing">Installation + immobilizer, speed &amp; geo-fencing</span></li>
-              <li><span class="check-icon">✓</span><span data-en="1Global SIM included for 2 years (500MB)" data-bm="Termasuk SIM 1Global 2 tahun (500MB)">1Global SIM included for 2 years (500MB)</span></li>
-              <li><span class="check-icon">✓</span><span data-en="70% discount on Year-1 Obsi App subscription (RM 72)" data-bm="Diskaun 70% langganan Aplikasi Obsi Tahun 1 (RM 72)">70% discount on Year-1 Obsi App subscription (RM 72)</span></li>
+              <li><span class="check-icon">✓</span><span data-en="1Global SIM included (max 2 years, 500MB data)" data-bm="Termasuk SIM 1Global (maks. 2 tahun, data 500MB)">1Global SIM included (max 2 years, 500MB data)</span></li>
+              <li><span class="check-icon">✓</span><span data-en="70% discount on Year-1 Obsi App (RM 72, then RM 20/mo)" data-bm="Diskaun 70% Aplikasi Obsi Tahun 1 (RM 72, seterusnya RM 20/bln)">70% discount on Year-1 Obsi App (RM 72, then RM 20/mo)</span></li>
             </ul>
           </div>
 
           <div>
-            <button type="button" class="invoice-drawer-btn" onclick="toggleInvoice('pro')" data-en="View Itemized Invoice Breakdown ▾" data-bm="Lihat Pecahan Invois Terperinci ▾">View Itemized Invoice Breakdown ▾</button>
+            <button type="button" class="invoice-drawer-btn" onclick="toggleInvoice('pro')" data-en="View Itemized Quotation Breakdown ▾" data-bm="Lihat Pecahan Sebut Harga Terperinci ▾">View Itemized Quotation Breakdown ▾</button>
             <div class="invoice-breakdown" id="inv-pro">
               <div class="inv-row"><span>1. Teltonika FMC130 Hardware</span><span>RM 670.00</span></div>
               <div class="inv-row"><span>2. Installation + Geo-fencing</span><span>RM 250.00</span></div>
-              <div class="inv-row"><span>3. 1Global SIM (2 Yrs, 500MB)</span><span>RM 150.00</span></div>
+              <div class="inv-row"><span>3. 1Global SIM (Max 2 Yrs, 500MB)</span><span>RM 150.00</span></div>
               <div class="inv-row"><span>4. Obsi Platform (70% Off Yr 1)</span><span>RM 72.00</span></div>
               <div class="inv-row"><span>Year 1 Total / Unit</span><span>RM 1,142.00</span></div>
             </div>
@@ -1241,39 +1576,29 @@ footer {
           </div>
         </div>
 
-        <!-- Obsi Pro Max -->
-        <div class="plan-card">
+        <!-- Obsi Pro Max (Coming Soon) -->
+        <div class="plan-card coming-soon">
+          <span class="plan-badge plan-badge-soon" data-en="Coming Soon" data-bm="Akan Datang">Coming Soon</span>
           <div>
             <div class="plan-name">Obsi Pro Max</div>
-            <div class="plan-type" data-en="Extended hardware tier + 70% Yr-1 discount" data-bm="Pakej perkakasan lanjutan + diskaun 70% Tahun 1">Extended hardware tier + 70% Yr-1 discount</div>
+            <div class="plan-type" data-en="Enhanced hardware &amp; sensor bundle" data-bm="Pakej perkakasan &amp; sensor dipertingkat">Enhanced hardware &amp; sensor bundle</div>
 
             <div class="plan-price-block">
-              <div class="plan-total" id="price-promax">RM 1,454.00</div>
-              <div class="plan-unit-note" id="unit-promax">RM 1,454.00 / vehicle × 1 vehicle</div>
-              <div class="plan-renewal" id="renewal-promax">Subsequent years: RM 360.00 / year (RM 360.00/unit)</div>
+              <div class="plan-total" style="color: var(--text-muted); font-size: 1.75rem;" data-en="Coming Soon" data-bm="Akan Datang">Coming Soon</div>
+              <div class="plan-unit-note" data-en="Pricing &amp; bundle details launching soon" data-bm="Harga &amp; butiran pakej akan diumumkan tidak lama lagi">Pricing &amp; bundle details launching soon</div>
+              <div class="plan-renewal" style="color: var(--text-muted);" data-en="Stay tuned for release updates" data-bm="Nantikan kemas kini pelancaran rasmi">Stay tuned for release updates</div>
             </div>
 
             <ul class="plan-features">
-              <li><span class="check-icon">✓</span><span data-en="Outright ownership of Teltonika FMC130 tier" data-bm="Hak milik penuh pakej Teltonika FMC130">Outright ownership of Teltonika FMC130 tier</span></li>
-              <li><span class="check-icon">✓</span><span data-en="Full installation + remote engine immobilizer" data-bm="Pemasangan lengkap + matikan enjin jarak jauh">Full installation + remote engine immobilizer</span></li>
-              <li><span class="check-icon">✓</span><span data-en="1Global SIM included for 2 years (500MB)" data-bm="Termasuk SIM 1Global 2 tahun (500MB)">1Global SIM included for 2 years (500MB)</span></li>
-              <li><span class="check-icon">✓</span><span data-en="70% discount on Year-1 Obsi App subscription (RM 108)" data-bm="Diskaun 70% langganan Aplikasi Obsi Tahun 1 (RM 108)">70% discount on Year-1 Obsi App subscription (RM 108)</span></li>
+              <li><span class="check-icon" style="color:#64748B;">•</span><span data-en="Advanced Teltonika 4G LTE hardware tier" data-bm="Perkakasan lanjutan Teltonika 4G LTE">Advanced Teltonika 4G LTE hardware tier</span></li>
+              <li><span class="check-icon" style="color:#64748B;">•</span><span data-en="Extended telemetry &amp; sensor add-on options" data-bm="Pilihan telemetri &amp; sensor tambahan">Extended telemetry &amp; sensor add-on options</span></li>
+              <li><span class="check-icon" style="color:#64748B;">•</span><span data-en="1Global SIM + Obsi Server &amp; mobile apps" data-bm="SIM 1Global + Pelayan &amp; aplikasi Obsi">1Global SIM + Obsi Server &amp; mobile apps</span></li>
+              <li><span class="check-icon" style="color:#64748B;">•</span><span data-en="Priority installation &amp; extended support" data-bm="Pemasangan keutamaan &amp; sokongan lanjutan">Priority installation &amp; extended support</span></li>
             </ul>
           </div>
 
           <div>
-            <button type="button" class="invoice-drawer-btn" onclick="toggleInvoice('promax')" data-en="View Itemized Invoice Breakdown ▾" data-bm="Lihat Pecahan Invois Terperinci ▾">View Itemized Invoice Breakdown ▾</button>
-            <div class="invoice-breakdown" id="inv-promax">
-              <div class="inv-row"><span>1. Teltonika FMC130 Supply</span><span>RM 946.00</span></div>
-              <div class="inv-row"><span>2. Installation + Immobilizer</span><span>RM 250.00</span></div>
-              <div class="inv-row"><span>3. 1Global SIM (2 Yrs, 500MB)</span><span>RM 150.00</span></div>
-              <div class="inv-row"><span>4. Obsi Platform (70% Off Yr 1)</span><span>RM 108.00</span></div>
-              <div class="inv-row"><span>Year 1 Total / Unit</span><span>RM 1,454.00</span></div>
-            </div>
-            <div class="plan-actions">
-              <button type="button" class="btn btn-outline btn-sm" onclick="openPdfModal('promax')" data-en="Export PDF" data-bm="Eksport PDF">Export PDF</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="selectPackageForBooking('promax')" data-en="Select Plan" data-bm="Pilih Pelan">Select Plan</button>
-            </div>
+            <button type="button" class="btn btn-disabled btn-sm" style="width:100%;" disabled data-en="Coming Soon" data-bm="Akan Datang">Coming Soon</button>
           </div>
         </div>
       </div>
@@ -1342,14 +1667,14 @@ footer {
             <span data-en="What is the difference between Obsi Rent and Obsi Pro?" data-bm="Apakah perbezaan antara Obsi Rent dan Obsi Pro?">What is the difference between Obsi Rent and Obsi Pro?</span>
             <span>+</span>
           </button>
-          <div class="faq-a" data-en="Obsi Rent lowers your first-year upfront cost to RM 760 by renting the Teltonika FMC130 hardware (RM 120/yr rental + RM 240/yr platform). Obsi Pro (RM 1,142) gives you outright hardware ownership plus a 70% discount on your first-year platform subscription (RM 72). From Year 2 onwards, both cost RM 360/year." data-bm="Obsi Rent merendahkan kos permulaan tahun pertama kepada RM 760 melalui sewaan peranti Teltonika FMC130 (sewa RM 120/thn + platform RM 240/thn). Obsi Pro (RM 1,142) memberi anda hak milik kekal peranti serta diskaun 70% langganan tahun pertama (RM 72). Bermula Tahun 2, kedua-duanya ialah RM 360/tahun.">Obsi Rent lowers your first-year upfront cost to RM 760 by renting the Teltonika FMC130 hardware (RM 120/yr rental + RM 240/yr platform). Obsi Pro (RM 1,142) gives you outright hardware ownership plus a 70% discount on your first-year platform subscription (RM 72). From Year 2 onwards, both cost RM 360/year.</div>
+          <div class="faq-a" data-en="Obsi Rent lowers your first-year upfront cost to RM 760 by renting the Teltonika FMC130 hardware (RM 10/month rental + RM 20/month platform = RM 360/year ongoing). Obsi Pro (RM 1,142) gives you outright hardware ownership plus a 70% discount on your first-year platform subscription (RM 72), and from Year 2 onwards you only pay RM 240/year (RM 20/month)." data-bm="Obsi Rent merendahkan kos permulaan tahun pertama kepada RM 760 melalui sewaan peranti Teltonika FMC130 (sewa RM 10/bulan + platform RM 20/bulan = RM 360/tahun berterusan). Obsi Pro (RM 1,142) memberi anda hak milik kekal peranti serta diskaun 70% langganan tahun pertama (RM 72), dan bermula Tahun 2 anda hanya membayar RM 240/tahun (RM 20/bulan).">Obsi Rent lowers your first-year upfront cost to RM 760 by renting the Teltonika FMC130 hardware (RM 10/month rental + RM 20/month platform = RM 360/year ongoing). Obsi Pro (RM 1,142) gives you outright hardware ownership plus a 70% discount on your first-year platform subscription (RM 72), and from Year 2 onwards you only pay RM 240/year (RM 20/month).</div>
         </div>
         <div class="faq-item">
           <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
             <span data-en="Is the SIM card data included in the package?" data-bm="Adakah data kad SIM sudah termasuk dalam pakej?">Is the SIM card data included in the package?</span>
             <span>+</span>
           </button>
-          <div class="faq-a" data-en="Yes. Every package includes supply, installation, and activation of a 1Global SIM card pre-loaded with 500MB data for a full 2-year communication subscription between your tracker and Obsi Server." data-bm="Ya. Setiap pakej merangkumi pembekalan, pemasangan, dan pengaktifan kad SIM 1Global dengan data 500MB untuk langganan komunikasi penuh selama 2 tahun antara penjejak dan pelayan Obsi.">Yes. Every package includes supply, installation, and activation of a 1Global SIM card pre-loaded with 500MB data for a full 2-year communication subscription between your tracker and Obsi Server.</div>
+          <div class="faq-a" data-en="Yes. Every package includes supply, installation, and activation of a 1Global SIM card pre-loaded with 500MB data for a maximum 2-year communication subscription between your tracker and Obsi Server." data-bm="Ya. Setiap pakej merangkumi pembekalan, pemasangan, dan pengaktifan kad SIM 1Global dengan data 500MB untuk langganan komunikasi maksimum 2 tahun antara penjejak dan pelayan Obsi.">Yes. Every package includes supply, installation, and activation of a 1Global SIM card pre-loaded with 500MB data for a maximum 2-year communication subscription between your tracker and Obsi Server.</div>
         </div>
         <div class="faq-item">
           <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
@@ -1382,7 +1707,7 @@ footer {
             <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--brand-blue); margin-bottom: 12px;">LIVE ESTIMATE</div>
             <div class="spec-item"><span>Selected Plan</span><span id="estPackageName">Obsi Pro × 1</span></div>
             <div class="spec-item"><span>Year 1 Total</span><span id="estYear1" style="color: var(--brand-blue);">RM 1,142.00</span></div>
-            <div class="spec-item" style="border:none; padding-bottom:0;"><span>Year 2+ Renewal</span><span id="estYear2">RM 360.00 / yr</span></div>
+            <div class="spec-item" style="border:none; padding-bottom:0;"><span>Year 2+ Renewal</span><span id="estYear2">RM 240.00 / yr</span></div>
           </div>
         </div>
 
@@ -1398,9 +1723,9 @@ footer {
           <div class="form-group">
             <label for="bookPackage" data-en="Package" data-bm="Pakej Pilihan">Package</label>
             <select id="bookPackage" onchange="updateBookingEstimate()">
-              <option value="rent">Obsi Rent — RM 760 / unit</option>
-              <option value="pro" selected>Obsi Pro — RM 1,142 / unit</option>
-              <option value="promax">Obsi Pro Max — RM 1,454 / unit</option>
+              <option value="rent">Obsi Rent — RM 760 / unit (RM 360/yr Yr 2+)</option>
+              <option value="pro" selected>Obsi Pro — RM 1,142 / unit (RM 240/yr Yr 2+)</option>
+              <option value="promax" disabled>Obsi Pro Max — Coming Soon</option>
             </select>
           </div>
           <div class="form-group">
@@ -1461,9 +1786,9 @@ footer {
         <div class="form-group">
           <label for="pdfPlanSelect">Package</label>
           <select id="pdfPlanSelect">
-            <option value="rent">Obsi Rent (RM 760/unit)</option>
-            <option value="pro" selected>Obsi Pro (RM 1,142/unit)</option>
-            <option value="promax">Obsi Pro Max (RM 1,454/unit)</option>
+            <option value="rent">Obsi Rent (RM 760/unit • RM 360/yr Yr 2+)</option>
+            <option value="pro" selected>Obsi Pro (RM 1,142/unit • RM 240/yr Yr 2+)</option>
+            <option value="promax" disabled>Obsi Pro Max (Coming Soon)</option>
           </select>
         </div>
         <div class="form-group">
@@ -1500,34 +1825,22 @@ footer {
         firstYearUnit: 760,
         subsequentUnit: 360,
         items: [
-          { desc: 'Rental of Teltonika FMC130 4G LTE Cat 1 tracker (CAN adapter & fuel control support)', yr1: 120, yr2: 120 },
-          { desc: 'Professional hidden installation (immobilizer, speed monitoring, GPS tracking)', yr1: 250, yr2: 0 },
-          { desc: '1Global SIM card (2-year data subscription, 500MB) connected to Obsi Server', yr1: 150, yr2: 0 },
-          { desc: 'Yearly platform subscription on Obsi Server & Obsi mobile/web apps', yr1: 240, yr2: 240 }
+          { desc: 'Rental of Teltonika FMC130 4G LTE Cat 1 tracker (CAN adapter & fuel control support, RM 10/mo)', yr1: 120, yr2: 120 },
+          { desc: 'Professional hidden installation (immobilizer, speed monitoring, GPS tracking, geo-fencing)', yr1: 250, yr2: 0 },
+          { desc: '1Global SIM card (max 2-year data subscription, 500MB) connected to Obsi Server', yr1: 150, yr2: 0 },
+          { desc: 'Yearly platform subscription on Obsi Server & Obsi mobile/web apps (RM 20/mo)', yr1: 240, yr2: 240 }
         ]
       },
       pro: {
         id: 'pro',
         name: 'Obsi Pro',
         firstYearUnit: 1142,
-        subsequentUnit: 360,
+        subsequentUnit: 240,
         items: [
           { desc: 'Supply of Teltonika FMC130 4G LTE Cat 1 tracker (CAN adapter & fuel control support)', yr1: 670, yr2: 0 },
           { desc: 'Professional hidden installation (immobilizer, speed monitoring, GPS tracking, geo-fencing)', yr1: 250, yr2: 0 },
-          { desc: '1Global SIM card (2-year data subscription, 500MB) connected to Obsi Server', yr1: 150, yr2: 0 },
-          { desc: 'First year platform subscription on Obsi Server & Obsi apps (Special 70% Discount)', yr1: 72, yr2: 360 }
-        ]
-      },
-      promax: {
-        id: 'promax',
-        name: 'Obsi Pro Max',
-        firstYearUnit: 1454,
-        subsequentUnit: 360,
-        items: [
-          { desc: 'Supply of Teltonika FMC130 4G LTE Cat 1 tracker (CAN adapter & fuel control support)', yr1: 946, yr2: 0 },
-          { desc: 'Professional hidden installation (immobilizer, speed monitoring, GPS tracking, geo-fencing)', yr1: 250, yr2: 0 },
-          { desc: '1Global SIM card (2-year data subscription, 500MB) connected to Obsi Server', yr1: 150, yr2: 0 },
-          { desc: 'First year platform subscription on Obsi Server & Obsi apps (Special 70% Discount)', yr1: 108, yr2: 360 }
+          { desc: '1Global SIM card (max 2-year data subscription, 500MB) connected to Obsi Server', yr1: 150, yr2: 0 },
+          { desc: 'First year platform subscription on Obsi Server & Obsi apps (Special 70% Discount)', yr1: 72, yr2: 240 }
         ]
       }
     };
@@ -1723,8 +2036,8 @@ footer {
       doc.setTextColor(71, 85, 105);
       const notes = [
         '1. Hardware supplied is genuine Teltonika FMC130 (4G LTE Cat 1, 10-30V DC, internal 170mAh backup battery).',
-        '2. 1Global SIM card includes 2-year data connectivity (500MB) between tracker and Obsi Server.',
-        '3. Subsequent annual platform subscription is RM 360.00/vehicle/year (Obsi Rent includes RM 120 rental + RM 240 platform).',
+        '2. 1Global SIM card includes maximum 2-year data connectivity (500MB) between tracker and Obsi Server.',
+        '3. Subsequent annual renewal: RM 240.00/vehicle/yr (RM 20/mo) for Obsi Pro; RM 360.00/vehicle/yr (RM 30/mo) for Obsi Rent.',
         '4. Quotation validity: 30 days from date of issue. For installation scheduling, contact ZAZ Digital Solutions at 013-3377860.'
       ];
       notes.forEach((line, i) => doc.text(line, 40, notesY + 16 + (i * 14)));
@@ -1774,6 +2087,24 @@ footer {
 
       const url = 'https://wa.me/60133377860?text=' + encodeURIComponent(lines.join('\n'));
       window.open(url, '_blank');
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('burgerBtn');
+      const isOpen = menu.classList.toggle('open');
+      btn.classList.toggle('open', isOpen);
+      btn.setAttribute('aria-expanded', isOpen);
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('burgerBtn');
+      if (menu) menu.classList.remove('open');
+      if (btn) {
+        btn.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
     }
 
     function setLanguage(lang) {
